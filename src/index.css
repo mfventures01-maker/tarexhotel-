@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #121211;
+  --color-charcoal: #1E1D1B;
+  --color-stone-ink: #2E2C28;
+  --color-ivory: #FAFAF8;
+  --color-alabaster: #F4F2EE;
+  --color-hairline: #E3DFD6;
+  --color-amber-gold: #B87B1E;
+  --color-amber-glow: #E5A93C;
+  --color-amber-deep: #8E5B0E;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #FAFAF8;
+    color: #141413;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button:not(:disabled), a[href] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #B87B1E;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle CSS-only white veined marble surface inspired by Tarex Grand Hotel reception wall */
+.surface-marble {
+  background-color: #F7F6F3;
+  background-image:
+    linear-gradient(127deg, transparent 0%, transparent 41%, rgba(30, 29, 27, 0.045) 42%, transparent 43.2%, transparent 100%),
+    linear-gradient(142deg, transparent 0%, transparent 62%, rgba(30, 29, 27, 0.04) 62.6%, rgba(30, 29, 27, 0.015) 63.4%, transparent 64.5%),
+    linear-gradient(58deg, transparent 0%, transparent 25%, rgba(184, 123, 30, 0.035) 25.5%, transparent 27%),
+    radial-gradient(ellipse at 80% 10%, rgba(255, 255, 255, 0.9), transparent 60%);
+}
+
+/* Subtle CSS-only dark obsidian marble texture for luxury cards & headers */
+.surface-obsidian-marble {
+  background-color: #121211;
+  background-image:
+    linear-gradient(131deg, transparent 0%, transparent 38%, rgba(229, 169, 60, 0.07) 38.6%, transparent 39.8%),
+    linear-gradient(149deg, transparent 0%, transparent 66%, rgba(255, 255, 255, 0.04) 66.5%, transparent 68%),
+    radial-gradient(ellipse at 18% 0%, rgba(229, 169, 60, 0.14), transparent 55%),
+    linear-gradient(180deg, #171614 0%, #10100F 100%);
+}
+
+.amber-hairline {
+  background: linear-gradient(90deg, transparent 0%, rgba(229, 169, 60, 0.75) 50%, transparent 100%);
+}
+
+/* Mobile bottom safe area */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* Lightweight compositor-only vertical menu walkway reveal */
+.walkway-card {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 420ms cubic-bezier(0.16, 1, 0.3, 1), transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.walkway-card.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .walkway-card {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}

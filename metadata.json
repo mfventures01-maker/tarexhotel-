@@ -1,0 +1,6 @@
+{
+  "name": "Tarex Grand Hotel Ltd — Branama AI",
+  "description": "Interactive mobile-first hospitality demonstration platform for Tarex Grand Hotel Ltd, Patani, Delta State, Nigeria — featuring room booking, 16-room operations, QR routing, restaurant/bar/room-service ordering, payment verification, management dashboards, and Branama AI concierge.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
